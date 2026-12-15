@@ -1,5 +1,11 @@
 # יומן שינויים
 
+## 2026-12-15 — רצף שיעורים פרטיים
+
+בחירת סוג מסלול ומטרה לפני ההיכרות, כניסה לשיעור הבא של הקורס הפעיל ומעבר ישיר
+מסיום התרגול לשיעור הבא. התכנון האדפטיבי משתמש בדוח הקודם ובתרגול של אותו קורס.
+[החוזה ומסכי הקורס](docs/22_PERSONAL_COURSES_IMPLEMENTATION.md).
+
 ## 2026-10-30 - Persistent Chrome login (1.4.6, local)
 
 Preserve login on temporary refresh failures; silently recover Google sessions
