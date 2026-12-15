@@ -1,5 +1,56 @@
 # 06 — מפרט תוסף Chrome
 
+## 2026-10-30 - Persistent extension authentication (1.4.6, local)
+
+**FR-AUTH-EXT-001 / UC-01 / P01-P02 / SCR-01 / SEQ-02.** The extension
+preserves its trusted local refresh session across browser/worker restarts and
+temporary failures. The previous unconditional `clearAuth()` on every refresh
+error could turn a network interruption into a daily manual Google login.
+
+- Ordinary refresh retains the existing Core rotation contract and 60-second
+  access expiry skew. Offline, 429, 5xx, malformed responses and storage errors
+  do not delete the persistent credential. The rotated refresh token is saved
+  before the access cache. The account remains visible during transient failures;
+  protected requests still fail if no valid token can be obtained. Offline account
+  display does not grant the cached admin role.
+- Only Core `401 INVALID_REFRESH_TOKEN` triggers Google recovery. Known password
+  sessions clear authentication and require explicit login. Google sessions and
+  legacy records without a provider marker try Chrome `getAuthToken` with
+  `interactive: false`, then the existing `/auth/google/access-token` endpoint.
+  A successful exchange must return exactly the original Core user ID. A different
+  account is rejected, its newly issued session is logged out best-effort, and the
+  old local session is cleared. Recovery records `provider: google`; password login
+  records `provider: email`. Existing storage keys remain compatible.
+- A rejected Google token is evicted from Chrome's cache and fetched again once,
+  non-interactively. Other exchange failures retain the credentials/cache for a
+  later attempt. Missing Chrome sign-in or renewed Google consent requires the
+  user to click Sign in; background recovery never opens a window.
+- Concurrent refresh requests share one promise. Logout invalidates pending auth
+  results before awaiting storage and serializes credential writes/removal so a
+  late refresh or Google response cannot restore a signed-out account.
+
+Core remains the owner of expiry, revocation, active-user validation and identity.
+Its configured absolute refresh expiry (30 days by default) is unchanged; Google
+recovery obtains a new session through verified provider authentication. This is
+not an unlimited token. No API/schema change, migration, provider secret or new
+permission is introduced; Web and Backend are unchanged by this fix.
+
+**Local evidence:** Chrome working tree based on `89f6aeb`, with concurrent
+owner changes preserved. `npm.cmd run verify` and `npm.cmd run verify:dev-hosted`
+passed typecheck, 67 tests (including concurrent owner regressions), production/DEV builds and package security/identity
+checks. `test/auth-session.test.mjs` adds 16 regression cases for restarts,
+rotation, transient failures, concurrent recovery, legacy compatibility,
+password rejection, account mismatch, consent, invalid Google cache, logout
+races and access-cache failure. Actual Google/Chrome restart acceptance and
+Store rollout are not verified. Build/package delivery is local only; reload the
+existing unpacked `dist` (production) or `dist-dev` (DEV), preserving extension
+identity/storage, or publish the versioned Store ZIP. No Core rollout is needed.
+`npm.cmd run package` created and validated
+`artifacts/gotit-chrome-WEBSTORE-v1.4.6.zip`; it has not been uploaded/published.
+SEQ-02 rendered successfully as SVG; canonical cross-document links were checked.
+
+Chrome API semantics: [official Identity reference](https://developer.chrome.com/docs/extensions/reference/api/identity).
+
 ## 2026-10-05 - Chrome verified email entry points
 
 Source `gotIt-chrome@46dff89bbc974d932abc7228f09ce23198954a34` (1.4.5) routes popup Register/Forgot password to Web modes and rejects legacy direct registration before network access. Eight locales; no new permissions. Verify passed 41 tests and build/security checks; keyless archive packaged. Store upload/publication pending. [Canonical behavior and rollout](27_EMAIL_AUTH_RECOVERY.md).
@@ -56,7 +107,7 @@ any relevant state → AUTH_REQUIRED | OFFLINE
 - refresh token + public user ב־`chrome.storage.local`.
 - access token + expiry ב־`chrome.storage.session`.
 - storage access level מוגבל ל־`TRUSTED_CONTEXTS`; content script אינו קורא tokens.
-- 401 אחד גורם refresh; כשל refresh מנקה session.
+- 401 אחד גורם refresh; כשל זמני שומר את החיבור. Google recovery ואילוצי logout מוגדרים בסעיף 2026-10-30 לעיל.
 - logout מנקה Core session, Chrome cached tokens ואחסון מקומי.
 
 הערת סיכון: refresh token persistent מקל שימוש לאחר restart אך מגדיל השפעת
@@ -152,3 +203,7 @@ Chrome `_locales` וה־UI תומכים ar/de/en/es/fr/he/ru/zh. ה־popup וה�
 - permission חדש מוצדק ומתועד.
 - tests ל־state/messages/settings/i18n ו־`verify-build` עוברים.
 - נבדק ידנית Chrome profile נקי ו־Web Store build.
+
+## 2026-10-30 - Administrator PRO access
+
+Current Core roles are refreshed at bootstrap; popup/options/content share the administrator-or-paid PRO predicate. v1.4.6 builds are local until installed/reloaded or published. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

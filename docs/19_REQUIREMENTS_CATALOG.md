@@ -1,5 +1,22 @@
 # 19 — קטלוג דרישות ממוספר
 
+## 2026-10-30 - FR-AUTH-EXT-001: persistent extension login
+
+Browser/worker restarts and transient refresh failures preserve login. Rejected
+Google refresh recovers without a prompt for the same Core user only; consent
+requirements and explicit logout are respected. Password expiry requires login.
+[Acceptance and local evidence](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+FR-STUDIO-01 through FR-STUDIO-07 and FR-ADMIN-EDIT-30D define approved authoring, rehearsal, publication, grounded practice, readings and monthly editing behavior.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+FR-LESS-ADAPTIVE-001–006: common planning, sufficient varied reserves, server progression, shared voice/text, evidence-safe completion and authored-content/legacy compatibility.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## 2026-10-17 — Automatic multilingual reconciliation
 
 FR-CON-10: historical assignment cannot spend the live-word allowance. Independent bounded quotas, owner/workload retry windows and recovery from legacy shared-quota waits operate automatically. FR-CON-07/08/09 acceptance includes extending an existing automatic `name / שם` meaning with Arabic `إسم / שֵׁם`, other scripts and regional language tags, while preserving learning evidence and original spelling. [Canonical requirements and acceptance](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-multilingual-reconciliation-and-workload-isolation--2026-10-17).
@@ -395,3 +412,36 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 FR-CON-07 automatic durable assignment; FR-CON-08 AI disambiguation and existing/new meaning selection; FR-CON-09 historical-word backfill. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## FR-PC-001 inline review acceptance - 2026-10-17
+
+Every interview preference can be corrected inline before the first plan, including
+empty lists. Save persists through the existing preference command; Cancel does not
+write; failures retain input; an open editor blocks approval. Target language remains
+fixed after a plan exists. [Acceptance and limits](22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+
+
+## 2026-10-17 - Settings sign-in and reminder correction
+
+FR-SETTINGS-DEV-004/005 / UC-SETTINGS-DEV-002 / SCR-11 / P03: supported
+Google/Facebook/email methods, no Apple placeholder, grouped reminder channels,
+explicit availability reasons and isolated changed-field saves are locally
+implemented in Web. [Canonical contract, tests and rollout limits](42_SETTINGS_DESIGN_DEV.md#owner-correction---2026-10-17).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## Cloze correction acceptance — 2026-10-21
+
+FR-FOCUS-DEV-002/008: gaps replace complete words or longer expressions, never
+word fragments. Correct sentence feedback must finish before automatic question
+or round completion; speech failure must allow continuation. Existing answer
+secrecy and server grading remain required.
+[Canonical behavior and verification](37_FOCUS_GAMES_DEV.md#whole-word-cloze-and-uninterrupted-sentence-feedback--2026-10-21).
+
+## 2026-10-30 - Administrator PRO access
+
+FR-ADMIN-PRO: every current administrator receives all PRO learning capabilities without commercial usage quotas; ordinary-account restrictions and scoped ownership are preserved. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

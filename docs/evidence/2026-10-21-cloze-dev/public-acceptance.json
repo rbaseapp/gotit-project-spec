@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-10-21T11:57:39.514Z",
+  "environment": "DEV",
+  "webCommit": "2c354a1d295d940decfa13cf51afa6c85f20de3a",
+  "backendCommit": "8893bce22ed5ebc16b8a0e445de8a129f6f060ac",
+  "root": 200,
+  "webReady": 200,
+  "backendReady": 200,
+  "backendHealth": 200,
+  "entry": {
+    "path": "/assets/index-CwlFscMt.js",
+    "status": 200
+  },
+  "focus": {
+    "path": "/assets/DevFocusGamePage-DPNCbI-3.js",
+    "status": 200
+  },
+  "helper": {
+    "path": "/assets/focusPractice-CTXTJmY7.js",
+    "status": 200
+  },
+  "includesSpeechCompletionGuard": true,
+  "includesWholeWordContextGuard": true
+}

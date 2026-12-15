@@ -1,0 +1,28 @@
+{
+  "verifiedAt": "2026-10-17T19:15:15.318Z",
+  "timeZone": "Asia/Jerusalem",
+  "backendCommit": "7d450427537f816050e3548d2ebba58bd7053932",
+  "webCommit": "50ca36dace9b8324f6c2460780f93a8415e2a817",
+  "checks": [
+    {
+      "url": "https://gotit-dev-backend.onrender.com/health",
+      "status": 200
+    },
+    {
+      "url": "https://gotit-dev-backend.onrender.com/ready",
+      "status": 200
+    },
+    {
+      "url": "https://gotit-dev.rbaseapp.com/health",
+      "status": 200
+    },
+    {
+      "url": "https://gotit-dev.rbaseapp.com/ready",
+      "status": 200
+    },
+    {
+      "url": "https://rbase-dev-core-platforms.onrender.com/ready",
+      "status": 200
+    }
+  ]
+}

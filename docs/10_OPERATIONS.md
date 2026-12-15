@@ -1,5 +1,37 @@
 # 10 — תשתיות, פריסה ותפעול
 
+## 2026-10-30 - Chrome 1.4.6 local auth update
+
+Reload the existing unpacked `gotIt-chrome/dist` (production) or `dist-dev` (DEV)
+without removing its identity/storage, or publish the versioned Store ZIP.
+No Core environment change, deployment or migration is required. Real Google,
+Chrome restart and Store acceptance remain pending.
+[Canonical release evidence](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+Curriculum studio rollout requires the new Backend migration/runtime grants and compatible Core before Admin/Web; this local implementation was not deployed.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-25 — DEV lesson summary scroll fix
+
+Web `631335c` is Live on DEV service `srv-dar6dng473hc73a0ns1g`, deployment
+`dep-dbf0aelg1s2s73e1kdqg`. Readiness, delivered lifecycle code and 11 published-asset
+browser cases passed. Rollback is the previous Live Web SHA; no migration or
+configuration change. [Exact source, evidence and limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#dev-rollout--2026-10-25).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+Apply the additive migration before Backend/Web/Admin rollout. Provider checks and rollout are pending; no live database or deployment was changed.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
+## 2026-10-17 — DEV email OTP activation
+
+Core DEV already enforced mailbox proof but had no transactional-email credentials.
+Configure only its server-side Resend sending key and verified sender, preserving
+the isolated `gotit_dev` database. No new migration or product release.
+[Exact target, deployment, verification and inbox-receipt limitation](27_EMAIL_AUTH_RECOVERY.md#dev-activation-and-acceptance--2026-10-17).
+
 ## 2026-10-17 — Automatic concept workloads
 
 Deploy the workload-aware Backend before dedicated-migrator correction 1792281000000; retain schema/data on application rollback. Legacy quota waits recover even when written by a retiring worker. Current workload limits keep automatic retry windows. All 263 active production words completed assignment. [Canonical quotas, backup, migration and rollout evidence](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-multilingual-reconciliation-and-workload-isolation--2026-10-17).
@@ -452,3 +484,11 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 Apply migration 1792192000000 before Backend/Admin. Existing OPENAI_API_KEY enables processing; OPENAI_CONCEPT_MODEL optionally overrides translation/private-lesson model selection. Rehearse generated-column/index locks and bounded historical backfill costs. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+## 2026-10-21 — Adaptive lessons: DEV release evidence
+
+Final Backend/Web/Admin commits are Live in DEV, the dedicated migration is applied, and one real synthetic provider acceptance passed. The latest status supersedes earlier local-only checkpoints. [Canonical rollout, checks and limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#14-פריסת-dev-ובדיקת-ספק--2026-10-21).
+
+## 2026-10-30 - Administrator PRO access
+
+Backend/Web production fixes deploy from the previous Live commits without migrations or Core/account/billing changes. Extension installation/publication is a separate step. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

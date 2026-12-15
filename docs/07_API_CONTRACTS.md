@@ -1,5 +1,22 @@
 # 07 — חוזי API
 
+## 2026-10-30 - Chrome session recovery consumer
+
+No route/payload/error contract changes. Chrome handles Core refresh
+`401 INVALID_REFRESH_TOKEN` via the existing Google access-token exchange and
+checks the returned Core user ID before storing credentials. Other temporary
+refresh failures retain login. [Consumer contract and compatibility](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+New authoring, unit history/draft and versioned reading-acknowledgement routes are documented in the feature contract.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+Setup/session capability negotiation, strict activity/replay commands, error codes and legacy compatibility are defined in the canonical contract.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## 2026-10-17 - Homework provider evidence protocol
 
 POST /api/v1/courses/homework/:id/prepare retains its public command, response and error contracts. Only the internal provider task schema changes to sourceId; the server resolves it to the exact saved sourceQuote before review/persistence. Unknown IDs cannot mutate saved work. [Canonical contract](22_PERSONAL_COURSES_IMPLEMENTATION.md#homework-source-identifiers-and-safe-provider-diagnostics---2026-10-17).
@@ -437,3 +454,20 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 Capture/media contracts remain unchanged. Admin word reads add conceptAssignmentStatus and sanitized conceptAssignmentError; per-item bindings take precedence over lexical fallback. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## Course preference correction - 2026-10-17
+
+Existing PUT `/api/v1/courses/:id/preferences` now permits targetLanguageCode changes
+only before any plan version, active version or evidence exists; subsequent changes
+retain 409 COURSE_CHANGED. Payload, revision/eventId replay, approval invalidation
+and all other contracts are unchanged. [Canonical behavior](22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## 2026-10-30 - Administrator PRO access
+
+Minute balance has additive optional unlimited=true for admin; reading quota uses its existing nullable contract. No route or request shape changes. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

@@ -132,3 +132,35 @@ Rollback: use the prior observed DEV baseline commit from Render deploy history
 if needed, then restore the intended DEV source branch. Do not change production
 or discard concurrent local work. Physical microphone/device audio acceptance is
 still a separate check.
+
+## Dominant message direction — 2026-10-21
+
+SCR-10 / FR-LESS-007: conversation text derives its direction from the majority
+of letters in each message, independently of the interface or lesson language.
+Hebrew/Arabic-majority text uses RTL, including an English opening such as
+`Great!`; other letter-majority text uses LTR. Numbers, punctuation, emoji and
+combining marks do not vote. Ties and text without letters retain `dir="auto"`.
+Direction is recalculated as the displayed text changes, and bubble paragraphs
+align to their own start edge. Questions, feedback, translations and the legacy
+current-message/transcript views use the same helper.
+
+Owner: Web `src/lib/textDirection.ts`, `LessonWorkspace.tsx`,
+`PrivateLessonPage.tsx` and `lesson-room.css`. This is a display correction with
+no API, schema, provider, learning process or configuration changes.
+
+Local verification in `gotIt-front` working tree based on `c2ac476`:
+
+- `npm.cmd test -- test/lesson-workspace.test.tsx test/private-lesson.test.tsx`:
+  38/38 pass, including mixed Hebrew/English, Arabic, pointed Hebrew, Japanese
+  and neutral text.
+- `npm.cmd exec playwright -- test --config playwright.lesson.config.ts
+  --grep 'lesson resumes'`: 8/8 pass using local port 4187 and mocked API/provider
+  events. Actual RTL/LTR CSS and layout are checked at 320, 390, 844 and 1440px
+  in Hebrew and English interfaces.
+- `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run build`,
+  `npm.cmd run test:gateway` (20/20), targeted Prettier and diff checks pass.
+  Build retains the existing large-chunk warning and emits Zod annotation warnings.
+
+The full unit/browser suites and live provider/device/deployed acceptance were
+not run for this correction. Existing unrelated working-tree changes were
+preserved. No deployment was performed.

@@ -1,5 +1,49 @@
 # 18 — קטלוג יכולות נוכחי (As-Built)
 
+## 2026-10-30 - Persistent Chrome login (local)
+
+Chrome 1.4.6 retains sessions through transient refresh failures and silently
+recovers Google sessions only for the original Core user. Local production/DEV
+verification passed; real OAuth and Store rollout remain pending.
+[Canonical behavior and evidence](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+Curriculum studio and monthly browser editing verification are implemented and locally verified; provider and hosted acceptance remain separate.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Summary and curriculum continuation correction (local)
+
+Subsequently deployed to DEV with owner approval: Backend `f56a85b`, Web `6ef43ba`;
+both Live and readiness 200. [Exact evidence and limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#151-פריסה-מאושרת-לdev--2026-10-21).
+
+Responsive report preparation follows shared chrome; naturally finished adaptive
+beginner lessons use actual server participation to open follow-up regardless of
+the global CEFR text threshold. Summary continues through the unit map.
+[Behavior, checks and deployment limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#15-תיקון-סיכום-והמשך-מסלול--2026-10-21-מקומי).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+Adaptive private lessons are implemented locally in Backend/Web/Admin for current and future content; no hosted or live-provider acceptance is claimed.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
+## 2026-10-17 — DEV matching source words
+
+Web correction keeps words visible on the final matching board and after resume,
+with audio playback retained. Two reproduced-before/passed-after locale
+regressions and full Web check passed (360 unit and 21 gateway/security cases);
+exact-source DEV rollout and same-session authenticated before/after acceptance
+passed. The final board now displays words with progress preserved.
+[Current release evidence](37_FOCUS_GAMES_DEV.md#matching-source-word-visibility-correction--2026-10-17).
+
+## 2026-10-17 — DEV email verification activated
+
+DEV email registration now has configured transactional OTP delivery and requires
+the valid code before creating a password account/session. Live negative and
+successful verification checks passed; Resend reports delivered, with independent
+mailbox receipt unverified. Production was not changed by this task.
+[Current DEV configuration, tests and release evidence](27_EMAIL_AUTH_RECOVERY.md#dev-activation-and-acceptance--2026-10-17).
+
 ## 2026-10-17 - Homework source-schema correction
 
 Homework generation now keeps free-form saved quotes in request data and uses safe source IDs in strict provider schemas. Implemented, locally verified and deployed to DEV at f0233a3. Live preparation returns 200 and authenticated saved homework resume passes. [Contract and evidence](22_PERSONAL_COURSES_IMPLEMENTATION.md#homework-source-identifiers-and-safe-provider-diagnostics---2026-10-17).
@@ -525,3 +569,47 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 Automatic AI meaning assignment and historical-word backfill are locally implemented and verified; rollout remains pending. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## Personal course inline preferences - 2026-10-17
+
+Implemented in the local Web/Backend working trees: all interview preference groups
+can be edited inline, with Save/Cancel and retained failed input; target language can
+be corrected before the first plan. No deployment performed for this change.
+[Behavior and verification](22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+
+### DEV rollout completed
+
+Inline preference editing is Live in DEV at Web `50ca36d` and Backend `7d45042`.
+The Web release also preserves the matching visibility fix and includes the course
+vocabulary overlap correction. Readiness and authenticated editor/cancel acceptance
+passed; production was not changed. [Exact release evidence](22_PERSONAL_COURSES_IMPLEMENTATION.md#completed-inline-review-dev-rollout-and-acceptance---2026-10-17).
+
+
+## 2026-10-17 - Settings sign-in and reminder correction
+
+FR-SETTINGS-DEV-004/005 / UC-SETTINGS-DEV-002 / SCR-11 / P03: supported
+Google/Facebook/email methods, no Apple placeholder, grouped reminder channels,
+explicit availability reasons and isolated changed-field saves are locally
+implemented in Web. [Canonical contract, tests and rollout limits](42_SETTINGS_DESIGN_DEV.md#owner-correction---2026-10-17).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## Cloze word boundaries and sentence playback — 2026-10-21
+
+Deployed to DEV from isolated Web/Backend correction branches: whole-word or
+expression gaps and speech-completion-based automatic progression, including the
+final question. Both exact-source Render deployments are Live, with public health
+and delivered-code acceptance. Physical audible-output acceptance remains unverified.
+[Canonical behavior and verification](37_FOCUS_GAMES_DEV.md#whole-word-cloze-and-uninterrupted-sentence-feedback--2026-10-21).
+
+## 2026-10-21 — Adaptive lessons: DEV release evidence
+
+Final Backend/Web/Admin commits are Live in DEV, the dedicated migration is applied, and one real synthetic provider acceptance passed. The latest status supersedes earlier local-only checkpoints. [Canonical rollout, checks and limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#14-פריסת-dev-ובדיקת-ספק--2026-10-21).
+
+## 2026-10-30 - Administrator PRO access
+
+Administrator PRO access is implemented and verified; backend/frontend production release evidence and Chrome installation limits are recorded separately. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

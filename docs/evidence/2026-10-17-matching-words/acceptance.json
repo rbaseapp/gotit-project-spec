@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-17",
+  "timezone": "Asia/Jerusalem",
+  "environment": "DEV",
+  "webOrigin": "https://gotit-dev.rbaseapp.com",
+  "source": "38a46f4e5dfe7b09cd0b9c181d8b73af51eb2126",
+  "devMerge": "1397841b036767d72809ce6b9f1baf2954c3feda",
+  "pullRequest": "https://github.com/rbaseapp/gotIt-front/pull/15",
+  "deployment": "dep-db9se2mq1p3s739e8790",
+  "service": "srv-dar6dng473hc73a0ns1g",
+  "startedAt": "2026-10-17T22:05:46+03:00",
+  "deploymentStatus": "Deploy succeeded | Live",
+  "durationSeconds": 53.9,
+  "rollbackSource": "71dba25204f3dbed69ab00296590b566731c831f",
+  "localChecks": {
+    "command": "npm.cmd run check",
+    "result": "passed",
+    "unitFiles": 59,
+    "unitTests": 360,
+    "gatewayAndSourceMapTests": 21,
+    "focusedSuiteSeparately": 29,
+    "newRegressionCases": 2,
+    "regressionsFailedBeforeFix": true
+  },
+  "publicChecks": {
+    "readyStatus": 200,
+    "entry": "index-_bYGjG1v.js",
+    "focusChunk": "DevFocusGamePage-DqDY71xy.js",
+    "focusChunkStatus": 200,
+    "focusChunkContainsAudioBoardTranslationKey": false
+  },
+  "authenticatedAcceptance": {
+    "sessionId": "52816d90-2998-4600-887f-4ba456001a2a",
+    "itemCount": 5,
+    "answersSubmittedBeforeDeployment": 2,
+    "answersSubmittedAfterDeployment": 0,
+    "finalBoardBefore": ["1", "2", "3"],
+    "finalBoardAfter": ["kneads", "supremacy", "bound"],
+    "sameCheckpointReloaded": true,
+    "progressBeforeAndAfter": "3/5",
+    "xpBeforeAndAfter": 20,
+    "consoleErrorsAndWarningsAfterReload": []
+  },
+  "notVerified": [
+    "Full responsive suite",
+    "Physical audio output",
+    "External provider quality",
+    "Hosted CI completion"
+  ]
+}

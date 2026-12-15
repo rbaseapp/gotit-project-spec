@@ -1,5 +1,86 @@
 # יומן שינויים
 
+## 2026-10-30 - Persistent Chrome login (1.4.6, local)
+
+Preserve login on temporary refresh failures; silently recover Google sessions
+for the original Core user; keep explicit logout authoritative over late auth
+responses. Production/DEV local verification passed with 67 tests. Store rollout
+and real Google acceptance remain pending. Concurrent owner changes preserved.
+[Canonical contract and evidence](docs/06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio and monthly editing verification
+
+Implemented locally: structured teaching plans, linked homework, AI proposals/batch editing, draft history, rehearsals, independent readings and 30-day browser editing trust. No deployment or live-provider acceptance. [Contract](docs/49_CURRICULUM_STUDIO.md).
+
+## 2026-10-25 — Lesson summary scroll access (DEV Live)
+
+Release the active lesson's body scroll lock on completion so the summary's bottom
+actions remain reachable, including report preparation, failure/retry and expanded
+details. Owner-authorized Web `631335c` is Live in DEV; readiness, delivered code
+and all 11 hosted-asset browser cases passed with synthetic APIs.
+[Cause, source, regression checks and rollout limits](docs/48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#2026-10-25--lesson-summary-scrolling-local-correction).
+
+## 2026-10-25 — Direct tutor speech (local)
+
+Adaptive tutor responses explicitly start with selected lesson content and omit
+acknowledgements about reading or presenting text, including translation help and
+lessons with older stored session prompts. [Contract and verification limits](docs/48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#2026-10-25--direct-tutor-speech-local-correction).
+
+## 2026-10-21 — Lesson summary and curriculum continuation fix (local)
+
+Owner-approved DEV release is Live: Backend `f56a85b`, Web `6ef43ba`, preserving
+the exact previously deployed baselines. [Release evidence](docs/48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#151-פריסה-מאושרת-לdev--2026-10-21).
+
+Fixed report preparation layout below shared chrome and adaptive beginner lesson
+completion from server participation and natural finish; summary returns to the
+unit map. [Scope, checks and rollout limits](docs/48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#15-תיקון-סיכום-והמשך-מסלול--2026-10-21-מקומי).
+
+## 2026-10-21 — Adaptive private lessons implemented locally
+
+Owner approved the cross-unit design. Backend now prepares/reviews duration-aware
+core/support/extension banks for current and future content, enforces task/family
+progression and stable command receipts, and derives reports/homework from actual
+server turns. Web shares voice/text task state, filters late duplicate transcripts
+and offers truthful activity/finish states. Admin exposes authored adaptation,
+readiness and measured aggregate outcomes. Additive revision migration is verified
+on disposable PostgreSQL. No live-provider acceptance or deployment.
+[Canonical contract and local evidence](docs/48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
+## 2026-10-21 — Adaptive private lessons: diagnosis and proposal
+
+Investigate early material exhaustion across private-lesson entry points. Propose
+duration-aware core/support/extension activities and server-owned progression,
+including authored material, two-attempt limits, Realtime turn control, existing
+guided-activity drift, privacy and cross-unit acceptance. **Design only; application
+code and deployed behavior unchanged.** [Canonical proposal](docs/48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md).
+
+## 2026-10-21 — Private lesson message direction
+
+Use the majority of letters in each lesson message for RTL/LTR, so an English
+opening cannot flip a mostly Hebrew tutor bubble. [Behavior and local verification](docs/33_PRIVATE_LESSON_CONVERSATION_DEV.md#dominant-message-direction--2026-10-21).
+
+## 2026-10-17 — Approved-plan vocabulary layout
+
+Move the personal-course vocabulary preview into responsive normal flow so its
+independent text direction cannot place it over lesson actions. Preserve mobile
+unit actions and draft approval. [Cause, behavior and local verification](docs/22_PERSONAL_COURSES_IMPLEMENTATION.md#approved-plan-vocabulary-overlap-correction--2026-10-17).
+
+## 2026-10-17 — DEV matching word visibility
+
+Remove the automatic final-board audio mode that replaced source words with
+numbers. Preserve playback and server grading; add failing-before/passing-after
+Hebrew/English final-board and resume regressions. [Canonical root cause and
+release evidence](docs/37_FOCUS_GAMES_DEV.md#matching-source-word-visibility-correction--2026-10-17).
+
+## 2026-10-17 — Activate email OTP in DEV
+
+Diagnose missing DEV mail-provider settings, configure an owner-approved
+domain-scoped sending key and sender, and redeploy Core DEV. Verify no pre-proof
+login, invalid/replayed code rejection, successful verification/login and logout.
+32 fast Core, 39 isolated PostgreSQL, four Web auth and 20 gateway/security cases
+passed. Provider delivery confirmed; independent inbox receipt remains unverified.
+Production excluded. [Canonical evidence](docs/27_EMAIL_AUTH_RECOVERY.md#dev-activation-and-acceptance--2026-10-17).
+
 ## 2026-10-17 - Homework source-schema correction
 
 Reproduce DEV strict-schema rejection caused by newline-bearing saved quotes. Replace raw quote enums with server-owned source IDs, preserve exact evidence, add safe provider diagnostics and regression coverage. Main local gates and read-only provider acceptance pass. The isolated DEV patch f0233a3 is now published and Live; authenticated preparation and saved homework resume pass. [Canonical incident and evidence](docs/22_PERSONAL_COURSES_IMPLEMENTATION.md#homework-source-identifiers-and-safe-provider-diagnostics---2026-10-17).
@@ -717,3 +798,53 @@ Realtime previews and credential-free snapshots, and measured lesson statistics.
 ## 2026-10-16 - Automatic lexical meaning assignment
 
 Implemented local AI classification, durable versioned queue/bindings, historical backfill and Admin status. New migration 1792194000000; live rollout pending. [Contract](docs/44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## 2026-10-17 - Inline interview preference correction
+
+- Added inline editing to every course interview preference group, including empty
+  lists; retained failed drafts, explicit Save/Cancel and pending-edit approval guards.
+- Allowed correcting target language before the first plan while retaining the lock
+  for existing plans. No migration/configuration change or deployment.
+- [Contract and verification](docs/22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+
+Follow-up DEV deployment completed: Web `50ca36d` and Backend `7d45042` are Live,
+including the matching visibility and course vocabulary overlap corrections.
+Health/readiness and authenticated review/editor/cancel acceptance passed. No
+production deployment or migration. [Release evidence](docs/22_PERSONAL_COURSES_IMPLEMENTATION.md#completed-inline-review-dev-rollout-and-acceptance---2026-10-17).
+
+
+## 2026-10-17 - Settings correction (local Web)
+
+Replaced Google/Apple connection placeholders with supported Google/Facebook/email
+sign-in availability. Grouped email/Push reminder controls, explained disabled
+states and future WhatsApp, preserved drafts/opt-out and changed-field saves,
+and avoided repeat Push setup for unrelated edits. See
+[canonical scope and verification](docs/42_SETTINGS_DESIGN_DEV.md#owner-correction---2026-10-17).
+No deployment or provider-delivery acceptance is claimed.
+
+
+## 2026-10-18 - Admin curriculum editing
+
+Implemented and locally verified the Admin curriculum workspace and server-owned station settings. No production deployment, migration or production content changes. See [canonical contract and evidence](docs/47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+
+2026-10-18 ? Admin curriculum workspace deployed to separate DEV Admin (2528312) and existing DEV Backend (4925fad), with verified DEV-only prerequisite migrations, backup/restore rehearsal and live health checks. Production untouched. See docs/47_ADMIN_CURRICULUM_WORKSPACE.md for exact release and acceptance limits.
+
+## 2026-10-21 — Cloze whole words and sentence completion
+
+- Implemented Unicode-aware whole-word/expression redaction and corrected the
+  automatic transition that stopped sentence feedback after 1.9 seconds.
+- Added regressions for the `no`/`Noa` case, multilingual boundaries, phrases,
+  complete sentence playback, final-question progression and speech failure.
+- [Canonical scope and local verification](docs/37_FOCUS_GAMES_DEV.md#whole-word-cloze-and-uninterrupted-sentence-feedback--2026-10-21).
+  Released to DEV on Web `2c354a1` and Backend `8893bce`, both Live with public
+  readiness and delivered-code checks. Production and existing worktrees are preserved.
+
+## 2026-10-21 — Adaptive lessons: DEV release evidence
+
+Final Backend/Web/Admin commits are Live in DEV, the dedicated migration is applied, and one real synthetic provider acceptance passed. The latest status supersedes earlier local-only checkpoints. [Canonical rollout, checks and limits](docs/48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#14-פריסת-dev-ובדיקת-ספק--2026-10-21).
+
+## 2026-10-30 - Administrator PRO access
+
+Fix administrator PRO eligibility in Chrome, remove admin commercial AI/minute quotas, and clarify unlimited access in Web. No account promotion or paid subscription was created. [Canonical contract and release](docs/50_ADMIN_PRO_ACCESS.md).

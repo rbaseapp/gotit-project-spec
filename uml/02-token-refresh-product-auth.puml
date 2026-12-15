@@ -5,6 +5,7 @@ actor User
 boundary Client
 control Core
 control GotIt as "GotIt Backend"
+participant ChromeIdentity as "Chrome Identity (extension only)"
 database CoreDB as "core"
 
 User -> Client: Open protected screen / invoke action
@@ -14,16 +15,33 @@ else Access missing or near expiry
   Client -> Core: POST /auth/refresh\n{refreshToken}
   Core -> CoreDB: SELECT session FOR UPDATE
   Core -> Core: Validate application/user/hash/expiry/revocation
-  break Invalid or replayed refresh
+  alt Invalid or replayed refresh
     Core --> Client: 401 INVALID_REFRESH_TOKEN
-    Client -> Client: Clear tokens
-    Client --> User: Sign-in required
+    alt Chrome Google or legacy session
+      Client -> ChromeIdentity: getAuthToken(interactive=false)
+      ChromeIdentity --> Client: Google token or consent/sign-in required
+      Client -> Core: POST /auth/google/access-token (when token available)
+      Core -> Core: Verify Google token and active application user
+      Core --> Client: New session + trusted user
+      Client -> Client: Accept original Core user ID only
+      Client -> Client: Persist only if logout/account change has not occurred
+    else Password or other client
+      Client -> Client: Clear tokens
+      Client --> User: Sign-in required
+    end
+  else Temporary network/server/rate-limit/response failure (Chrome)
+    Client -> Client: Keep saved session; retry on next use
+    Client --> User: Account retained; protected operation unavailable
+  else Valid refresh
+    critical Rotate secret
+      Core -> CoreDB: Replace refresh hash + last_used_at
+      Core -> Core: Sign new access JWT
+    end
+    Core --> Client: rotated tokens
   end
-  critical Rotate secret
-    Core -> CoreDB: Replace refresh hash + last_used_at
-    Core -> Core: Sign new access JWT
+  break No valid access token / consent required / account mismatch / logout
+    Client --> User: Retry later or explicit sign-in required
   end
-  Core --> Client: rotated tokens
   Client -> GotIt: Product request with new JWT
 end
 GotIt -> Core: GET /auth/me\nX-Application-Key: gotit\nBearer same JWT

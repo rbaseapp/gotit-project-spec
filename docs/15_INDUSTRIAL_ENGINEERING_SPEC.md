@@ -1,5 +1,23 @@
 # 15 — אפיון תעשייה וניהול: מודל הפעלה, תהליכים ובקרות
 
+## 2026-10-30 - P01/P02: durable Chrome authentication
+
+Transient outages no longer force manual sign-in. A rejected refresh can renew
+Google authentication silently after verifying the original Core user; explicit
+logout supersedes pending requests. Acceptance uses restart/outage/recovery/logout
+regressions; no new telemetry or claimed measured retention improvement.
+[Canonical controls and evidence](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+P12/P13 now support draft curriculum authoring, review, rehearsal, explicit publication and version-specific reading acknowledgements.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+P12/P13 now plan core/support/extension opportunities and enforce bounded activity transitions; aggregate counts distinguish assisted and independent work.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## 2026-10-16 ? Multilingual concepts and shared images
 
 Process: staff review one meaning ? add equivalent language expressions ? save ? create/reuse one image ? learning requests resolve that meaning. Control: ambiguous pairs never auto-share. KPI: image generations per concept revision and cache reuse across language pairs. [44 ? Multilingual concepts and shared images](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md).
@@ -383,3 +401,20 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 Process: confirm/save word -> durable queue -> AI meaning resolution -> existing/new concept -> scoped binding -> shared image. Control points: claim, owner/revision checks, candidate allowlist, quotas and retry. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## P12 inline review control - 2026-10-17
+
+The interview review adds per-field correction without another teacher turn. An open
+editor blocks preference approval; saving invalidates the prior preference approval
+and draft plan. The two approval gates remain. No KPI improvement is claimed.
+[Canonical behavior](22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## 2026-10-30 — Current administrator capability resolution
+
+P01 authentication and P10 entitlement checks now refresh Chrome roles through Core before choosing PRO capabilities. Owning services independently enforce current administrator exemptions; no learning-evidence or payment process changes. [Contract and release](50_ADMIN_PRO_ACCESS.md).

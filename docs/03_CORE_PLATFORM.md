@@ -1,5 +1,10 @@
 # 03 — מפרט rbase Core
 
+## 2026-10-26 - Curriculum studio
+
+Core now issues revision-bound 30-day browser editing verification; legacy proofs retain their session binding.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
 ## 2026-10-05 - Email verification and recovery
 
 Password registration now returns an OTP challenge, creates no session before proof, and supports verification/resend/recovery. Protected access also checks stored session revocation. [Authoritative contracts, source and rollout](27_EMAIL_AUTH_RECOVERY.md).

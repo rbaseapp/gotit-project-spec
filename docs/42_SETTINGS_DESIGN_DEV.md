@@ -67,3 +67,46 @@ performed; mutation/failure behavior is locally tested. Auto-deploy is disabled
 and the configured service branch is unchanged. Production and all non-Web
 services were not deployed. Web `docs/settings/evidence/release.json` owns exact
 release evidence; live account screenshots are kept locally, not published.
+
+
+## Owner correction - 2026-10-17
+
+FR-SETTINGS-DEV-004 / SCR-11 / P03: replace the fixed Google/Apple placeholder
+list with Google, Facebook and email/password. The status describes sign-in
+availability using the existing Web public OAuth client configuration, separately
+from account linking. Core does not expose linked-method information here; no
+linked/unlinked state or account-linking action is inferred. Apple is removed.
+This supersedes FR-002's provider-placeholder presentation only.
+
+FR-SETTINGS-DEV-005 / UC-SETTINGS-DEV-002: notification settings group practice
+and system choices under Email and Push. Enabled channels support label click,
+keyboard selection, reminder-hour changes and explicit category-only save. Failed
+writes retain the draft and allow retry. Unconfigured SMTP/Push, missing verified
+email and missing browser APIs have explicit localized disabled reasons. Existing
+consent can still be disabled. WhatsApp is marked planned with no delivery/consent
+write. No automatic opt-in or extra provider integration is introduced.
+
+Web saves only changed fields through the existing PATCH preferences contract;
+unchanged Push consent no longer requests permission or requires this device's
+Push APIs to save an email/hour change. New Push opt-in waits for service-worker
+activation before subscribing. Backend scheduling/delivery and Core verification
+rules are unchanged. SMTP and VAPID configuration are required for real delivery;
+this change neither configures providers nor certifies delivery.
+
+Local checkout: `../gotIt-front-settings-dev`, branch
+`feat/settings-design-dev-20261014`, base `f836895` plus correction working tree.
+Tests: `settings-design.test.tsx`, `settings-section-save.test.tsx` and
+`notifications.test.ts` pass 18 cases covering methods, click/save/failure/retry,
+provider/browser/verification gating, opt-out and unchanged Push consent.
+No API shape, schema, migration, Backend/Core/Chrome source or deployed environment
+changes. Historical release evidence above applies to the preceding version.
+
+
+Correction verification: 365/365 Vitest tests in 59 files and 21/21 gateway/security
+tests passed, with TypeScript and production build. Local browser fixtures verified
+channel label clicks/save confirmation, unavailable reasons and Hebrew/English
+320px rendering without horizontal overflow (client/scroll 305/305). Profile
+methods were also visually checked at 1440px/320px. Existing bundle-size and
+third-party build-annotation warnings remain. The full historical browser suite,
+physical-device/live OAuth, actual mail/Push delivery and deployment were not run.
+Existing unrelated workspace changes were preserved.

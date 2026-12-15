@@ -1,5 +1,23 @@
 # 09 — אבטחה ופרטיות
 
+## 2026-10-30 - Durable Chrome Google authentication
+
+Tokens remain restricted to trusted extension storage; no new permissions or
+provider secrets. Silent recovery verifies the original Core user ID and respects
+Core status checks; account mismatch is rejected. Logout fences late credential
+writes. Offline account display cannot grant a cached admin role. Existing token
+lifetimes are unchanged. [Threat controls and limitations](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+Editing verification moves to an HttpOnly browser cookie with independent owner authorization. Admin rehearsal is isolated from learner evidence; public units omit authored private answers.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+Private criteria remain server-side; owner/revision/deadline checks, authoritative report evidence, atomic purge and seven-day cleanup eligibility apply.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## 2026-10-16 ? Multilingual concepts and shared images
 
 Concept management requires independently verified admin identity, content.write, MFA, reasons, receipts and audit. Shared media uses reviewed descriptions and drops private captured context. [44 ? Multilingual concepts and shared images](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md).
@@ -269,3 +287,7 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 AI assignment accepts only candidate UUIDs from the trusted application. Saved context is bounded/untrusted input; shared concepts retain generic lexical output, not raw source sentences. Worker usage is owner-scoped and quota bounded. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+## 2026-10-30 - Administrator PRO access
+
+Only the current server-authenticated application role grants administrator access; cached Chrome roles and client input never grant server authority. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

@@ -356,3 +356,183 @@ only the isolated DEV release branch was published/deployed. Main's newer Admin
 request-context adapter is preserved locally. The prepared DEV patch contains all
 source-ID, exact-evidence, safe-diagnostic and regression changes supported by its
 actual deployed baseline. Production main was not pushed by this task.
+
+
+## Inline interview preference editing - 2026-10-17
+
+SCR-PC-00B / FR-PC-001 / UC-11 now lets a learner edit all interview preferences
+inline before approval: target and support language, goal, course path, pace,
+experience and provisional starting level/beginner status, age and reading comfort,
+interests, stated needs and teacher recommendations. The Web implementation is
+`src/components/PreferenceReview.tsx`, used by `CoursePage`. Each row has an explicit
+edit action and Save/Cancel. Empty lists remain visible and can be populated or
+cleared. List entries use one line each and retain Backend limits: interests 8 x 100
+characters, needs 8 x 300, recommendations 6 x 300. Goal/experience remain required
+and limited to 500 characters; lesson lengths remain 5/10/15 minutes and pace 1-7 days.
+Starting from scratch selects A1; selecting a higher provisional level clears that flag.
+
+The existing revision/eventId-based `PUT /courses/:id/preferences` persists the
+complete preferences snapshot. Save failures keep the editor and draft available
+for explicit retry with the same event ID for an unchanged payload. A 409 refresh
+closes the stale editor. Plan approval and teacher correction are disabled while an
+inline editor is open or saving. Save/Cancel restores focus to the edit action;
+controls use localized labels in all eight locales and responsive RTL/LTR layout.
+The saved preferences beneath an existing plan remain a read-only version snapshot.
+
+Backend previously rejected every change to targetLanguageCode. It now accepts a
+correction only before any plan version, active version or learning evidence exists.
+Once a plan exists, the existing 409 COURSE_CHANGED behavior remains and Web explains
+that another language requires a new course. There is no route, payload, error code,
+model, permission, migration or environment-variable change. Editing preferences
+continues to invalidate approval and the draft plan; changing numerical pace clears
+the old reportedAvailability text. Both preference and plan approval remain explicit.
+
+Local verification on the working trees based on Web `c2ac476` and Backend
+`8a09d8b`:
+
+- Web `npm.cmd run check`: typecheck, lint, all 270 Vitest cases (48 files), build
+  and all 20 gateway/security cases passed. Existing dependency annotation and
+  client-chunk size warnings remain non-fatal.
+- Web `E2E_PORT=4187 npm.cmd exec playwright -- test --config
+  playwright.courses.config.ts --grep 'preferences stays'`: all six fixture-backed
+  browser cases passed (Hebrew/English, widths 320/390/1440). Desktop and mobile
+  screenshots were inspected. Additional local Playwright CLI inspection opened
+  the pace and experience editors at 320px, changed pace selectors and cancelled;
+  labels, controls and Save/Cancel remained within the viewport. Screenshots are
+  local artifacts under Web `test-results/inline-*.png`.
+- Backend `npm.cmd run typecheck`, `npm.cmd test` (258 cases), `npm.cmd run build`
+  and changed-file Prettier checks passed.
+- `node --import tsx --test test/integration/courses.integration.test.ts` passed
+  against its disposable Docker PostgreSQL database. No shared database was used.
+
+No source publication, deployment, real provider call or physical-device acceptance
+was performed for this change. Existing unrelated Backend
+homework/provider changes and specification edits were preserved.
+
+## Approved-plan vocabulary overlap correction — 2026-10-17
+
+The vocabulary preview used absolute positioning with logical offsets on its own
+`dir="auto"` element. English vocabulary in a Hebrew interface could therefore
+resolve its side differently from the card and cover the next-lesson actions.
+Its fixed width also did not adapt to the card's available space.
+
+Web now groups the lesson content/actions and vocabulary as separate normal-flow
+grid items. Columns wrap when space is limited; long words wrap within their item.
+Vocabulary language/direction remains independent of interface direction. The
+existing mobile unit card continues to supply the next-lesson action below 861px.
+Draft-plan approval remains in the same flow. No API, learning, schema, provider,
+configuration or permission changes; existing working-tree changes are preserved.
+
+Verification is local, fixture-backed browser coverage in `test/e2e/courses.spec.ts`:
+Hebrew/English interfaces, English/Hebrew vocabulary, widths
+320/390/768/844/860/861/1024/1440/1920, landscape, long unbroken words and 130% text.
+Assertions check content rectangles do not overlap, actions receive pointer input
+and the page has no horizontal overflow. No deployment or physical-device acceptance
+is implied by these checks.
+
+Local results on the Web working tree based on `c2ac476`: all 72 course browser
+cases passed (including 27 added overlap/actionability cases); desktop and mobile
+screenshots were inspected. Typecheck, ESLint, production build, all 20 gateway
+checks, changed-file Prettier and `git diff --check` passed. All 21 cases in
+`npm.cmd test -- test/courses.test.tsx --pool=forks --reporter=verbose` passed.
+The full Vitest run stalled without completing a test file in both the configured
+thread pool and a separate fork-pool attempt; those runs were stopped. The full
+unit suite therefore has no passing result for this change. Existing non-fatal
+dependency-annotation and chunk-size build warnings remain.
+
+### Inline review DEV release preparation - 2026-10-17
+
+The owner authorized deploying all inline-review changes to DEV. Both release
+branches are `release/inline-preferences-dev-20261017`. Backend source
+`7d450427537f816050e3548d2ebba58bd7053932` retains deployed homework fix `f0233a3`.
+Typecheck, all 274 fast tests, build, changed-file formatting and the disposable
+PostgreSQL course integration passed in the release checkout.
+
+Web initially used `f836895`, preserving the active DEV application source and
+designs. Another authorized task then deployed matching fix `38a46f4`; merge
+`634e45da58a2ae8cd7e42ad9995f1e527bde88f3` retains that change and inline review
+`045adfd` without conflicts. Existing unrelated worktrees remain intact.
+
+Initial Web typecheck/lint, build, 21 gateway/security cases, 34 focused course and
+inline-review cases and six Hebrew/English preference browser cases passed. The
+default full check encountered a one-second wait failure under concurrent local
+load; an isolated retry passed. A full live-flow file retry encountered additional
+loading/test-timeout limits. The combined source is rechecked serially using an
+ignored temporary Vitest configuration extending only real-time test/hook and
+Testing Library wait windows, with unchanged assertions. Interrupted full checks
+are not represented as passing standard gates.
+
+Backend deployment [dep-db9sc9fbtjjs73ct1a6g](https://dashboard.render.com/web/srv-dar6ei7f3r2c73balbp0/deploys/dep-db9sc9fbtjjs73ct1a6g)
+reported Deploy succeeded / Live in 44.4 seconds for exact source `7d45042`.
+Render shows start 2026-10-17 at 22:01:58, Jerusalem time. The configured service
+branch and disabled Auto-Deploy policy remain. No migration, environment, credential,
+permission, Core or production change was made by this rollout.
+[Backend Live evidence](evidence/2026-10-17-inline-preferences-dev/backend-live.png).
+
+Web rollout and final combined-source acceptance are recorded below.
+
+The combined Web unit run completed with **374/374 cases across 60 files** using
+`npm.cmd test -- --config test-results/inline-release.config.ts --reporter=verbose`.
+That ignored configuration used 20-second test/hook limits and a 10-second Testing
+Library wait limit to accommodate concurrent local load; assertions and application
+code were unchanged. The standard `npm run check` is not claimed to have passed on
+this older DEV dependency baseline.
+
+Final Web source `50ca36dace9b8324f6c2460780f93a8415e2a817` also carries the completed
+approved-plan overlap correction above. After adding its markup/CSS and browser
+regressions, typecheck, ESLint, the standard 34 focused course/inline-review tests,
+production build and all **72 course browser cases** passed in the DEV release
+checkout. The preceding 21 gateway/security cases passed; their code was unchanged.
+Both exact release commits were pushed normally to their named release branches.
+
+### Completed inline review DEV rollout and acceptance - 2026-10-17
+
+Web exact source `50ca36dace9b8324f6c2460780f93a8415e2a817` is Live as
+[dep-db9shheq1p3s739ejh2g](https://dashboard.render.com/web/srv-dar6dng473hc73a0ns1g/deploys/dep-db9shheq1p3s739ejh2g).
+Render reports Deploy succeeded / Live, duration 1m13s, starting 2026-10-17 at
+22:13:09 Jerusalem time. The deployed source includes inline preference editing,
+the concurrent matching-word visibility fix and the approved-plan vocabulary
+overlap correction. The configured service branch and disabled Auto-Deploy policy
+were preserved. [Web Live evidence](evidence/2026-10-17-inline-preferences-dev/frontend-live.png).
+
+At 22:15 Jerusalem time, Backend `/health` and `/ready`, Web `/health` and `/ready`
+and DEV Core `/ready` all returned HTTP 200. The served Web entry asset
+`/assets/index-CjvXX7Rl.js` returned 200 and contains the new inline-preference
+translation keys. [HTTP verification](evidence/2026-10-17-inline-preferences-dev/http-verification.json).
+
+Authenticated browser acceptance reloaded an existing active course on DEV, opened
+its saved preferences and returned to review. All nine applicable edit actions are
+visible, including adding the empty recommendations list; target language remains
+locked because a plan already exists. The pace editor opened with the saved
+5-minute/7-day schedule. Selecting 10 minutes changed the local editor and disabled
+plan approval. Cancel closed the editor, restored focus to its edit action, restored
+the original availability display and enabled plan approval. No preference Save,
+plan approval/generation, lesson, answer, hint or skip was submitted during acceptance.
+The pre-plan target-language change and complete PUT/replay/reapproval behavior are
+covered by the automated release tests, not claimed as live account mutations.
+
+[Authenticated review](evidence/2026-10-17-inline-preferences-dev/inline-review-live.png).
+[Open inline editor](evidence/2026-10-17-inline-preferences-dev/inline-edit-live.png).
+No migration, new configuration, credential/grant change or production release was
+performed. Rollback can redeploy the prior DEV Web `38a46f4` and Backend `f0233a3`
+without deleting data; existing saved course versions and progress remain intact.
+
+### Approved-plan DEV deployment recheck — 2026-10-18
+
+Following the owner's request to deploy the layout correction, Render was checked
+directly: DEV Web still reports `50ca36dace9b8324f6c2460780f93a8415e2a817`
+as its latest successful, Live source in `dep-db9shheq1p3s739ejh2g`.
+That release already contains the exact layout correction, so no duplicate deploy,
+source push, service-setting change or production action was needed.
+
+Fresh DEV `/ready`, `/health`, `/courses`, entry JS and CSS all returned HTTP 200.
+Served `/assets/index-m-XJ3LNe.css` contains the responsive grid and content-wrapper
+rules. Authenticated browser acceptance opened the original affected travel course:
+`traveler · visitor · entrance` now occupies its own grid item beside the next-lesson
+content. At observed CSS viewport widths 1800/960/487 there was no horizontal
+overflow, no overlap with the visible next-lesson action, and an action remained
+visible. An additional observed 320px viewport retained the mobile next-lesson
+action without overflow. Browser zoom affected requested versus observed viewport
+sizes; these numbers are the actual `innerWidth` readings. The temporary viewport
+override was reset. No course, preference, lesson or learning mutation was submitted.
+[Current authenticated DEV screenshot](evidence/2026-10-18-plan-layout-dev/live-plan.png).

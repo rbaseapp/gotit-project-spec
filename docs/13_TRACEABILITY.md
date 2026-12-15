@@ -1,5 +1,59 @@
 # 13 — מטריצת עקיבות ואחריות
 
+## 2026-10-30 - Persistent Chrome authentication
+
+FR-AUTH-EXT-001 / UC-01 / P01-P02 / SCR-01 / SEQ-02 → Chrome
+`src/background/auth.ts` → `test/auth-session.test.mjs` (16 new regression cases).
+Production/DEV local verification passed; Google/Store live acceptance pending.
+[Canonical contract and evidence](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+FR-STUDIO-01 through FR-STUDIO-07 and FR-ADMIN-EDIT-30D map to authoring-studio.test.ts, admin-program-content.integration.test.ts, Admin gateway tests, Core admin-mfa tests and Web unit-readings tests.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-25 — Lesson summary scroll access (DEV Live)
+
+UC-07 / SCR-10 / P12–P13 → `PrivateLessonPage` fullscreen lifecycle →
+`test/e2e/guided-lesson.spec.ts` Hebrew/English pending, failed/retry and expanded
+report wheel-scroll/return cases. Web `631335c`: 431 local unit checks, 23 gateway
+checks and 11 local plus 11 published-DEV-asset browser cases passed.
+[Cause, source and verification](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#2026-10-25--lesson-summary-scrolling-local-correction).
+
+## 2026-10-25 — Direct tutor speech (local)
+
+FR-LESS-ADAPTIVE / UC-07 / SCR-10 / P12 → Backend activityEvent and adaptive
+Realtime policy → `private-lesson-adaptive-service.test.ts` opening, answer,
+resume and replay checks. [Behavior and verification limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#2026-10-25--direct-tutor-speech-local-correction).
+
+## 2026-10-21 — Lesson completion and report layout fix (local)
+
+UC-07 / SCR-10 / P12–P13 → CurriculumService.recordLesson, private-lesson
+completion, LessonSummary and pending-report layout → curriculum completion,
+adaptive-service, summary and browser checks. [Contract and local evidence](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#15-תיקון-סיכום-והמשך-מסלול--2026-10-21-מקומי).
+No API/schema change or hosted rollout; owner work in the main checkouts preserved.
+
+## 2026-10-21 — Private lesson message direction
+
+FR-LESS-007 → SCR-10 / UC-07 / P12/P13 → Web `textDirection.ts`,
+`LessonWorkspace.tsx`, legacy `PrivateLessonPage.tsx`, `lesson-room.css` →
+`test/lesson-workspace.test.tsx`, `test/e2e/private-lesson-flow.spec.ts`.
+[Canonical behavior, local evidence and deployment limits](33_PRIVATE_LESSON_CONVERSATION_DEV.md#dominant-message-direction--2026-10-21).
+
+## 2026-10-17 — DEV matching source words
+
+FR-FOCUS-DEV-001/007 -> SCR-04 / UC-05 / P08 -> `MatchingGame` in
+`DevFocusGamePage.tsx` -> Hebrew/English five-card final-board, playback,
+checkpoint-resume and correct-match cases in `test/focus-games.test.tsx`.
+[Root cause and verification](37_FOCUS_GAMES_DEV.md#matching-source-word-visibility-correction--2026-10-17).
+
+## 2026-10-17 — DEV mandatory email proof
+
+FR-AUTH-001/009/010 -> UC-01 / SCR-01 -> existing Core challenges and Web email
+form -> 39 PostgreSQL auth tests, four component cases and live DEV gateway OTP
+acceptance. Missing server-side email configuration repaired in DEV only.
+[Canonical activation and evidence](27_EMAIL_AUTH_RECOVERY.md#dev-activation-and-acceptance--2026-10-17).
+
 ## 2026-10-17 - Homework preparation source IDs
 
 PC-05-07 / PC-18 -> CourseService.prepareHomework source-ID mapping and OpenAiCourseGenerator diagnostics -> multiline/control-character daily/unit cases, unknown-ID no-write/replay cases, report grounding, privacy-safe HTTP/refusal/incomplete diagnostics, disposable PostgreSQL course persistence. [Canonical incident and evidence](22_PERSONAL_COURSES_IMPLEMENTATION.md#homework-source-identifiers-and-safe-provider-diagnostics---2026-10-17).
@@ -573,3 +627,65 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 FR-CON-07-09 map automatic assignment/backfill to queue triggers, semantic provider/worker, effective image bindings and Admin pending/retry status, with fast/PostgreSQL/browser evidence. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## FR-PC-001 / UC-11 / P12 / SCR-PC-00B inline review - 2026-10-17
+
+Owner: [personal courses](22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+Web: PreferenceReview, CoursePage and eight locale catalogs; Backend:
+CourseService.updatePreferences. Regression evidence: Web preference-review.test.tsx
+(all ten edit groups, cancellation/focus, list limits, failure retention and language
+locking), courses.test.tsx (PUT retry receipt and approval guard), Backend
+courses.test.ts (full preference correction, replay, reapproval and language lock).
+Existing course browser and disposable PostgreSQL suites cover the affected flow.
+
+DEV release evidence for this requirement: Web `50ca36d`, Backend `7d45042`, Live
+Render records, 72 course browser cases and authenticated editor/cancel acceptance.
+[Canonical rollout](22_PERSONAL_COURSES_IMPLEMENTATION.md#completed-inline-review-dev-rollout-and-acceptance---2026-10-17).
+
+
+## 2026-10-17 - Settings sign-in and reminder correction
+
+FR-SETTINGS-DEV-004/005 / UC-SETTINGS-DEV-002 / SCR-11 / P03: supported
+Google/Facebook/email methods, no Apple placeholder, grouped reminder channels,
+explicit availability reasons and isolated changed-field saves are locally
+implemented in Web. [Canonical contract, tests and rollout limits](42_SETTINGS_DESIGN_DEV.md#owner-correction---2026-10-17).
+
+## 2026-10-17 — Approved-plan vocabulary layout
+
+Personal-course plan activation → next-lesson card → Web `CoursePage.tsx`,
+`courses.css`, `figma-review.css` → `test/e2e/courses.spec.ts` approved-plan
+actionability/overlap regressions (RTL/LTR, mobile/tablet/desktop, long/scaled text).
+[Canonical cause, behavior and verification boundary](22_PERSONAL_COURSES_IMPLEMENTATION.md#approved-plan-vocabulary-overlap-correction--2026-10-17).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## Cloze regression correction — 2026-10-21
+
+FR-FOCUS-DEV-002/008 → SCR-04 / UC-05 / P08 → Backend `hideAnswers` and Web
+`useFocusSession.playSentence` / automatic advancement →
+`test/practice-context.test.ts`, `test/integration/practice.integration.test.ts`,
+`test/focus-games.test.tsx`, `test/speech-playback.test.ts`.
+[Canonical behavior and verification](37_FOCUS_GAMES_DEV.md#whole-word-cloze-and-uninterrupted-sentence-feedback--2026-10-21).
+
+## 2026-10-21 — Adaptive private lessons: accepted design and local implementation
+
+FR-LESS-ADAPTIVE-001–006 → P12/P13 / UC-07 / SCR-10 → Backend planner,
+activity service/store, journal/report and Realtime contract; Web voice binding,
+activity commands/progress; Admin authoring/readiness/statistics →
+`private-lesson-adaptive.test.ts`, `private-lesson-adaptive-service.test.ts`,
+`adaptive-lessons.integration.test.ts`, Web `adaptive-lesson-voice.test.ts`,
+`adaptive-lesson-workspace.test.tsx`, `api.test.ts` and `guided-lesson.spec.ts`.
+**Implemented and checked locally; live-provider quality, measured learner effect
+and hosted rollout remain unverified.** [Canonical implementation and evidence](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md).
+
+## 2026-10-21 — Adaptive lessons: DEV release evidence
+
+Final Backend/Web/Admin commits are Live in DEV, the dedicated migration is applied, and one real synthetic provider acceptance passed. The latest status supersedes earlier local-only checkpoints. [Canonical rollout, checks and limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#14-פריסת-dev-ובדיקת-ספק--2026-10-21).
+
+## 2026-10-30 - Administrator PRO access
+
+FR-ADMIN-PRO: current administrator role -> centralized Chrome capability + Backend quota/minute exemption + Web labels -> promotion/demotion, ordinary exhaustion and no purchased-grant spending regressions. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

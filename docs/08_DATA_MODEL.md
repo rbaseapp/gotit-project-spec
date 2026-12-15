@@ -1,5 +1,15 @@
 # 08 — מודל נתונים ומיגרציות
 
+## 2026-10-26 - Curriculum studio
+
+Migration 1792970000000 adds admin_unit_history and unit_reading_progress; exact fields and migration safeguards belong to the feature contract.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+Forward migration 1792600000000 expands the existing activity revision range; temporary plans/receipts and report activitySummary reuse existing JSONB ownership.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## 2026-10-16 ? Multilingual concepts and shared images
 
 Adds `lexical_concepts`, `concept_expressions`, `concept_image_assets` through forward migration `1792191000000`; application-scoped meanings and versioned language-independent media. [44 ? Multilingual concepts and shared images](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md).

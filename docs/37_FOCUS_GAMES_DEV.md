@@ -1,5 +1,130 @@
 # Focus practice games in DEV — 2026-10-11
 
+## Whole-word cloze and uninterrupted sentence feedback — 2026-10-21
+
+FR-FOCUS-DEV-002/008 / SCR-04 / UC-05 / P08: a cloze gap replaces a complete
+word or expression. `no` must not create `_____a` inside `Noa`. Backend answer
+redaction now checks Unicode word boundaries, keeps contractions and combining
+marks intact, and handles accepted expressions longest first in one pass. A
+context without a whole matching expression has no cloze gap; the existing Web
+translation-prompt alternative applies. Opaque choices and server grading remain
+unchanged.
+
+Web also rejects partial-word gaps in previously issued exercises and restored
+checkpoints, using the existing translation prompt until a fresh exercise is
+issued. This preserves existing sessions without displaying malformed cloze text.
+
+After a committed successful answer, sentence feedback plays to completion before
+the normal 1.9-second automatic transition delay starts. This also applies to the
+last question and replay. Browser speech end/error releases the transition;
+unavailable speech retains the existing explicit error and allows continuation.
+Exit/unmount still cancels playback. Playback callbacks are version-bound so a
+cancelled utterance cannot release a newer playback. Unanswered and incorrect
+exercises remain silent.
+
+Implementation is isolated in Web `gotIt-front-cloze-fix-20261021` (initial base `e4aa25c`)
+and Backend `gotIt-backend-cloze-fix-20261021` (base `ca2f360`); existing dirty
+main worktrees are preserved. No API shape, scoring, migration, provider or
+configuration change. Local verification and release status are recorded below;
+no deployment or physical audible-output acceptance is claimed.
+
+Local evidence: Backend typecheck/build, 297 fast tests, all 35 practice lifecycle
+tests on disposable PostgreSQL, and formatting of all three changed files passed.
+The broad format check reports 261 pre-existing checkout files; they were not
+reformatted. The generated admin reference needed the existing build generator
+before its source-consistency fast test passed; it has no substantive source diff.
+Web passed the full 392-test suite before the legacy-context guard, followed by
+all 38 final focus/speech cases including initial and restored malformed prompts.
+Typecheck, ESLint, build and 21 gateway/source-map tests passed again after the
+guard. Existing large-chunk and
+dependency-annotation build warnings remain.
+
+Local Chrome fixtures verified the full utterance text, no automatic speech
+interruption beyond the former timer, replay, advancement after end, and release
+of the final-question transition after error. Desktop English LTR and 390px
+Hebrew RTL/mobile fallback were inspected. Screenshots are under the isolated
+Web checkout's `output/playwright/`. Speech events were controlled fakes; these
+checks do not establish physical audio quality, external-provider behavior or
+hosted rollout. No live learning data was changed.
+
+### DEV release — 2026-10-21
+
+Owner explicitly authorized DEV deployment. Backend source
+`8893bce22ed5ebc16b8a0e445de8a129f6f060ac` was published to
+`fix/cloze-whole-words-20261021` and deployed on the current live baseline `ca2f360`.
+Web source `2c354a1d295d940decfa13cf51afa6c85f20de3a` was published to
+`fix/cloze-words-audio-20261021`, rebased cleanly onto the newer live `481631a`
+to preserve both intervening lesson-routing commits. After rebasing, typecheck,
+ESLint, 68 focus/speech/private-lesson tests in four files, build, and all 21
+gateway/source-map tests passed.
+
+| DEV service | Exact deployment | Observed result |
+| --- | --- | --- |
+| Backend `srv-dar6ei7f3r2c73balbp0` | [dep-dbcafhafngtc739iou9g](https://dashboard.render.com/web/srv-dar6ei7f3r2c73balbp0/deploys/dep-dbcafhafngtc739iou9g) | Deploy succeeded / Live; started 14:53:41 Asia/Jerusalem, 59.5s |
+| Web `srv-dar6dng473hc73a0ns1g` | [dep-dbcagh7avr4c73fcpamg](https://dashboard.render.com/web/srv-dar6dng473hc73a0ns1g/deploys/dep-dbcagh7avr4c73fcpamg) | Deploy succeeded / Live; started 14:55:48 Asia/Jerusalem, 59.5s |
+
+Public acceptance at 14:57:39 Asia/Jerusalem returned HTTP 200 for Web root and
+readiness, Backend health/readiness, entry `index-CwlFscMt.js`, game chunk
+`DevFocusGamePage-DPNCbI-3.js` and shared `focusPractice-CTXTJmY7.js`. The delivered
+game contains the speech-completion guard, and the shared helper contains the
+Unicode whole-word guard. [Acceptance JSON](evidence/2026-10-21-cloze-dev/public-acceptance.json),
+[Backend Live](evidence/2026-10-21-cloze-dev/backend-live.png),
+[Web Live](evidence/2026-10-21-cloze-dev/frontend-live.png).
+
+Both existing service branches and disabled Auto-Deploy settings were preserved.
+No production service, main branch, database, migration, credential or environment
+configuration changed. Main refs remain Web `c2ac476` and Backend `8a09d8b`.
+Existing learner tabs and their in-progress games were preserved; no fresh live
+answer, physical audio test or paid provider call was made. Hosted CI and the full
+responsive browser suite were not verified for this deployment.
+
+## Matching source-word visibility correction — 2026-10-17
+
+FR-FOCUS-DEV-001/007 / SCR-04 / UC-05 / P08: matching always displays source
+words, including the final board and a restored checkpoint. This supersedes the
+optional final audio-board behavior recorded in the 2026-10-12 alignment below.
+Per-word playback remains available; matching no longer offers a switch that
+replaces words with row numbers. The separate listening game is unchanged.
+
+Root cause: `MatchingGame` automatically initialized `audioBoard` when the board
+was last, was not first, and any study card had audio. The prompt still contained
+the correct source text. Web `38a46f4e5dfe7b09cd0b9c181d8b73af51eb2126` removes
+that display mode and its toggle on actual DEV baseline `71dba25`; server choice
+IDs, scoring, hints and XP stay authoritative. No API/schema/provider change.
+
+Two regression cases in `test/focus-games.test.tsx` reproduced the missing words
+before the fix and passed after it, in Hebrew and English. Each advances a
+five-card matching session to its final three-word board, verifies source labels,
+plays audio without another answer, restores the checkpoint, and submits a
+correct server-scored match. Full `npm.cmd run check` passed: typecheck, ESLint,
+360 unit tests in 59 files, production build and 21 gateway/source-map cases.
+The entire 29-case focus suite also passed separately. The full responsive suite,
+physical audio and external-provider quality were not rerun for this display fix.
+Exact-source [DEV deployment `dep-db9se2mq1p3s739e8790`](https://dashboard.render.com/web/srv-dar6dng473hc73a0ns1g/deploys/dep-db9se2mq1p3s739e8790)
+reached **Deploy succeeded | Live**, started **2026-10-17 22:05:46
+Asia/Jerusalem**, duration **53.9s**, at Web `38a46f4`. `/ready`, entry
+`index-_bYGjG1v.js` and focus chunk `DevFocusGamePage-DqDY71xy.js` returned 200;
+the delivered focus chunk no longer contains `focusGames.audioBoard`.
+
+Authenticated live acceptance created one five-item matching session, answered
+its first two pairs, and reproduced the numbered final board on the old source.
+After deployment, reloading that exact session showed `kneads`, `supremacy` and
+`bound`, with the same 20 XP and progress 3/5. No additional attempt was submitted
+after reload; cold-load browser error/warning logs were empty. [Before](evidence/2026-10-17-matching-words/dev-before.png),
+[after](evidence/2026-10-17-matching-words/dev-after.png),
+[Render Live](evidence/2026-10-17-matching-words/render-live.png).
+Tracked service branch and disabled Auto-Deploy setting are unchanged. Rollback
+source is `71dba25`. No production deployment or database/schema change.
+
+The fix is also merged into shared Web `dev` via [PR #15](https://github.com/rbaseapp/gotIt-front/pull/15),
+merge `1397841b036767d72809ce6b9f1baf2954c3feda`. Its tree matches the locally
+checked patch plus the pre-existing settings release documentation. Hosted CI was
+still running when observed; this is not a claim of completed hosted CI or a full
+responsive-suite pass. Production main remains `c2ac476`.
+
+Implementation: isolated `gotIt-front-matching-words-dev`, branch
+`fix/matching-words-dev-20261017`; existing unrelated working trees are preserved.
+
 ## Scope and rollout
 
 The owner requested five working games, every transition and session completion from the approved [Claude artifact](https://claude.ai/artifact/QxCJLacpzBzSSFVDuaotRV), in DEV only. Canonical scope: SCR-04 / UC-05 / P08 / SEQ-17. Web implementation is isolated in `gotIt-front-games-dev`, branch `feat/practice-games-dev-20261011`, based on `6740e16`. The initial release changed only Web. The corrective DEV release below also fixes Backend distractor selection; Core, Chrome and migrations remain unchanged.

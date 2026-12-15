@@ -1,5 +1,10 @@
 # Email verification and password recovery — 2026-10-05
 
+Current DEV activation and acceptance are recorded in
+[the 2026-10-17 checkpoint](#dev-activation-and-acceptance--2026-10-17).
+The October 5 preparation details below are historical and do not describe the
+current DEV provider configuration.
+
 ## Source and release status
 
 Core source: `core-platform@b2e46bd5bfc95f2da994675492f59571d6fa81b3`.
@@ -180,3 +185,58 @@ console was rejected with "The extensions gallery cannot be scripted"; no upload
 or publication occurred. The validated ZIP is available for manual Store upload.
 All task repositories were clean after their commits; unrelated practice-language
 changes were preserved. Documentation relative-link validation passed (240 links).
+
+## DEV activation and acceptance — 2026-10-17
+
+The owner requested mandatory email OTP in DEV first, then explicitly approved a
+Resend sending-only key restricted to `auth.rbaseapp.com`, storage in Render Core
+DEV and service activation. This was an operational configuration repair: current
+Core and Web already implemented the challenge flow. No auth source, API/schema,
+product or production configuration was changed by this task.
+
+Before activation, direct DEV Core and the DEV Web gateway both returned HTTP 503
+`EMAIL_DELIVERY_UNAVAILABLE` for a synthetic registration request, with no session.
+Render Core DEV lacked both `AUTH_RESEND_API_KEY` and `AUTH_EMAIL_FROM`. It was
+already running Core `bdef15ea8775960a45f0f6199875c25b9e61b7e1`. The database target
+was independently read back as host `dpg-dar6fkp7lnhs73a7mspg-a`, database `gotit_dev`.
+
+Only service `srv-dar6gp942hec73d6b8bg` was configured with the server-only provider
+key and `AUTH_EMAIL_FROM=GotIt DEV <no-reply@auth.rbaseapp.com>`. The initial
+configuration deployment `dep-db9s7pgm7kps73ei1tf0` became Live in 24.8 seconds.
+Both `/health` and `/ready` returned 200. No migration or DEV/production DB
+credential/privilege change was needed.
+
+Fresh verification on the current Core source passed typecheck, all 32 fast tests
+and build. A disposable loopback-only PostgreSQL 17 container ran all current Core
+migrations, then `test/integration/email-auth.test.ts` and
+`test/integration/core-auth.test.ts`: 39 tests passed. The container was stopped
+and removed afterward. Web's four `test/email-auth.test.tsx` cases and all 20
+gateway/source-map security cases passed; unrelated concurrent working-tree work
+was preserved. These checks do not constitute a new full Web/browser release.
+
+The real DEV gateway test used one dedicated owner-controlled plus-address. It
+confirmed 202 challenge-only registration, 401 login before proof, 429 immediate
+resend, 400 `EMAIL_CODE_INVALID` for a wrong code, continued 401 before proof, 204
+verification, 400 replay, successful verified login and `/me`, successful logout,
+and rejected revoked refresh. Resend email
+`01a14b36-7991-72b1-a8e5-c5e542341417` reported `delivered`. The OTP was obtained
+from the provider's preview for this dedicated address. Gmail remained stuck in
+loading after a focused search/reload, so independent inbox/spam receipt is
+**not verified**. Do not describe provider delivery as independently observed
+mailbox receipt. One verified DEV-only test account remains, with a random password
+that was not retained and with its session revoked; no product/billing actions ran.
+
+The first provider key appeared inadvertently in a tool's accessibility output.
+A replacement named `GotIt DEV OTP`, with the same sending-only/domain scope, was
+prepared and stored without emitting its value. Its configuration deployment
+[`dep-db9sb9cs728c73cs3ikg`](https://dashboard.render.com/web/srv-dar6gp942hec73d6b8bg/deploys/dep-db9sb9cs728c73cs3ikg)
+became Live in 41.0 seconds, retaining the same Core source. A fresh address then
+received a 202 challenge and was denied pre-proof login (401); Resend email
+`01a14b3d-9e9e-7994-b2f8-3be25b07ca18` independently reports `delivered` under the
+replacement configuration. Retiring the first key and the
+unused intermediate replacement is tracked as an explicit completion step; never
+copy any token, OTP, password or database credential into this record.
+
+The provider dashboard confirmed delivery. Retirement confirmation for the two
+intermediate keys is pending the owner's response. The replacement is already
+active in DEV.

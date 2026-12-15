@@ -1,5 +1,15 @@
 # 05 — מפרט Web Frontend
 
+## 2026-10-26 - Curriculum studio
+
+The English unit map displays independently positioned authored readings and saves revision-specific reading acknowledgements.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+SCR-10 negotiates adaptive-v1, binds voice/text to server tasks and shows activity progress and explicit finish states.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## Shared application header — 2026-10-12
 
 ### Persistent metrics during navigation
@@ -476,3 +486,15 @@ with existing supported settings, isolated category saves, eight locales and
 320px RTL/LTR. Unsupported account actions remain explicitly unavailable per
 owner selection. No API/schema/Core/Backend/Chrome change. Local validation and
 exact deployment status are owned by the [canonical settings contract](42_SETTINGS_DESIGN_DEV.md).
+
+
+## 2026-10-17 - Settings sign-in and reminder correction
+
+FR-SETTINGS-DEV-004/005 / UC-SETTINGS-DEV-002 / SCR-11 / P03: supported
+Google/Facebook/email methods, no Apple placeholder, grouped reminder channels,
+explicit availability reasons and isolated changed-field saves are locally
+implemented in Web. [Canonical contract, tests and rollout limits](42_SETTINGS_DESIGN_DEV.md#owner-correction---2026-10-17).
+
+## 2026-10-30 - Administrator PRO access
+
+Administrator billing, reading and tutor screens show unlimited PRO access; finite balances do not imply a purchase requirement. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

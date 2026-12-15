@@ -1,5 +1,46 @@
 # 11 — אסטרטגיית בדיקות ואיכות
 
+## 2026-10-30 - Chrome durable authentication
+
+`npm.cmd run verify` and `npm.cmd run verify:dev-hosted` passed typecheck,
+67 tests (including concurrent owner regressions) and production/DEV package checks. Sixteen new auth regressions use
+isolated bundled service-worker modules and Chrome/Core fakes. Real OAuth,
+browser restart and Store rollout are not verified.
+[Scenarios and exact local scope](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+Studio regressions cover authored execution, homework links, generation receipts, browser verification and disposable PostgreSQL content history/reading revisions.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Summary and curriculum continuation correction
+
+Later authorized DEV release: Backend 326 fast tests/build; Web typecheck/lint/build,
+23 gateway, seven local and seven deployed-asset browser cases passed. Full Web run
+passed 412/413; the one load timeout passed isolated and in a complete 29-case file
+rerun. Authenticated DEV reload and both readiness endpoints passed. Exact source,
+deployment evidence and limits supersede the initial local-only status below:
+[DEV release](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#151-פריסה-מאושרת-לdev--2026-10-21).
+
+Local Backend build/typecheck and 323 fast tests; Web typecheck/lint/build,
+418 tests, 23 gateway/security tests, seven guided/legacy/adaptive browser tests,
+and visual 320px/1440px report preparation passed. PostgreSQL unavailable because
+Docker is stopped; no hosted or provider acceptance in this correction.
+[Exact scope, checkouts and evidence](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#15-תיקון-סיכום-והמשך-מסלול--2026-10-21-מקומי).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+Planner/director, service-entry, real PostgreSQL and voice/text/browser regression evidence and the missing live-provider gate are recorded once.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
+## 2026-10-17 — DEV email OTP acceptance
+
+Core typecheck/build, 32 fast and 39 disposable PostgreSQL auth cases passed;
+Web four email-form and 20 gateway/security cases passed. Real DEV requests
+verified no pre-proof login, wrong-code rejection, verification, replay rejection,
+login/me and session revocation. Provider reports delivered; independent mailbox
+receipt remains unverified. [Exact evidence and limits](27_EMAIL_AUTH_RECOVERY.md#dev-activation-and-acceptance--2026-10-17).
+
 ## 2026-10-17 - Homework source-schema regression
 
 Backend main: typecheck, 256 fast tests, build, full formatting and focused disposable PostgreSQL personal-course integration pass. A read-only live DEV diagnostic reproduced HTTP 400 on the old schema and accepted the corrected source-ID protocol with generation plus independent review. After owner-authorized deployment of f0233a3, real preparation returned 200 in 15,662 ms and authenticated browser resume opened task 3 of 4. The isolated DEV branch passed 272 fast cases, typecheck/build, changed-file formatting and the focused disposable course integration. [Exact scope and release boundary](22_PERSONAL_COURSES_IMPLEMENTATION.md#homework-source-identifiers-and-safe-provider-diagnostics---2026-10-17).
@@ -543,3 +584,46 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 Automatic-concept tests exercise the Arabic owner example, concurrent reuse, provider failure/replay, stale revisions, scope, queue priority and migration/backfill on disposable PostgreSQL. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## Inline interview preference editing - 2026-10-17
+
+Local Web check passed: typecheck/lint, 270 Vitest cases, build, 20 gateway/security
+cases. Six fixture-backed course preference browser cases passed at 320/390/1440
+in Hebrew and English; pace and experience editors were additionally inspected with
+Playwright CLI at 320px. Backend typecheck, 258 fast cases, build, changed-file
+formatting and the disposable PostgreSQL personal-course integration case passed.
+No deployment or live provider/device acceptance was performed for this correction.
+[Exact scope and behavior](22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+
+### Inline review DEV release verification
+
+Backend release `7d45042`: 274 fast cases, typecheck/build, changed-file formatting
+and disposable course PostgreSQL integration passed. Web combined source: 374 unit
+cases passed with documented longer local wait windows; final `50ca36d` then passed
+34 focused cases, typecheck/lint/build and all 72 course browser cases after the
+overlap correction. The preceding 21 gateway cases passed. Both Render deployments
+are Live; five health/readiness reads returned 200. Authenticated DEV review and
+edit/cancel were verified without saving account preferences. [Evidence and standard
+gate limitations](22_PERSONAL_COURSES_IMPLEMENTATION.md#completed-inline-review-dev-rollout-and-acceptance---2026-10-17).
+
+
+## 2026-10-17 - Settings correction (local Web)
+
+The settings correction has 18 focused regressions, 365 passing full-suite Vitest
+cases and 21 passing gateway/security cases, plus local browser fixture checks.
+Exact scope, environment and unverified delivery/deployment boundaries:
+[canonical evidence](42_SETTINGS_DESIGN_DEV.md#owner-correction---2026-10-17).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## 2026-10-21 — Adaptive lessons: DEV release evidence
+
+Final Backend/Web/Admin commits are Live in DEV, the dedicated migration is applied, and one real synthetic provider acceptance passed. The latest status supersedes earlier local-only checkpoints. [Canonical rollout, checks and limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#14-פריסת-dev-ובדיקת-ספק--2026-10-21).
+
+## 2026-10-30 - Administrator PRO access
+
+Backend 249, Web 258 plus 20 gateway, and Chrome 67 checks passed. Read-only reported-account billing verification passed; installed Chrome and authenticated HTTP acceptance remain unverified. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

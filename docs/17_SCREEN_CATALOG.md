@@ -1,5 +1,48 @@
 # 17 — קטלוג מסכים ותיאור UX
 
+## 2026-10-30 - Chrome auth/offline state
+
+The popup keeps the saved account visible during temporary refresh failure while
+protected operations require valid authentication. Silent Google recovery opens
+no prompt and never selects another Core user. Logout stays signed out despite
+late responses. [SCR-01 continuation contract](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+Existing Admin catalog/unit/template editors gain precise teaching plans, AI proposals, batch editing, rehearsals and draft history; the learner unit map gains authored reading cards.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-25 — SCR-10 summary scroll access (DEV Live)
+
+Ending a private lesson releases the active-room scroll lock. Pending, failed and
+completed reports use document scrolling, including expanded details and bottom
+return actions on short/mobile screens. Web `631335c` is Live in DEV; all 11
+published-asset browser cases passed using synthetic APIs.
+[Cause, regression coverage and verification](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#2026-10-25--lesson-summary-scrolling-local-correction).
+
+## 2026-10-21 — SCR-10 report preparation and continuation
+
+Pending/error/completed summaries flow below shared application chrome. Pending
+state has a bounded centered card, localized explanation and polite status;
+error retains retry and return actions. Curriculum summary continues through the
+refreshed unit map. [Behavior and evidence](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#15-תיקון-סיכום-והמשך-מסלול--2026-10-21-מקומי).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+SCR-10 shows actual adaptive activity count instead of fixed three-stage completion; exhausted/closing states offer an explicit finish.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
+## 2026-10-21 — SCR-10 message direction
+
+Lesson bubbles use the dominant letter script for direction and align text to
+its start edge, independently of UI language. [Canonical behavior and evidence](33_PRIVATE_LESSON_CONVERSATION_DEV.md#dominant-message-direction--2026-10-21).
+
+## 2026-10-17 — SCR-04 matching words
+
+All matching boards display the source words and source-language header,
+including the final board and resumed sessions. Per-word playback remains;
+the numbered audio-board switch is removed. [Contract and evidence](37_FOCUS_GAMES_DEV.md#matching-source-word-visibility-correction--2026-10-17).
+
 ## 2026-10-17 — SCR-ADM-WORD automatic completion
 
 Words status and visible images refresh as automatic assignment completes. Concept editor help explains automatic multilingual grouping and optional staff review; it no longer describes only exact bilingual matching. [Behavior and authenticated live evidence](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-multilingual-reconciliation-and-workload-isolation--2026-10-17).
@@ -757,3 +800,28 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 SCR-ADM-WORD now shows automatic waiting/checking/retry states and refreshes list/detail every ten seconds. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## SCR-PC-00B inline preference correction - 2026-10-17
+
+All interview preference rows now have inline Save/Cancel, including empty lists,
+with keyboard focus restoration, retained failed drafts, pending-edit approval
+guards and a read-only saved-plan snapshot. Target language is editable only before
+the first plan. [Canonical behavior](22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+
+
+## 2026-10-17 - Settings sign-in and reminder correction
+
+FR-SETTINGS-DEV-004/005 / UC-SETTINGS-DEV-002 / SCR-11 / P03: supported
+Google/Facebook/email methods, no Apple placeholder, grouped reminder channels,
+explicit availability reasons and isolated changed-field saves are locally
+implemented in Web. [Canonical contract, tests and rollout limits](42_SETTINGS_DESIGN_DEV.md#owner-correction---2026-10-17).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## 2026-10-30 - Administrator PRO access
+
+Chrome popup/options AI method selection and Web subscription/billing/article/tutor screens reflect current administrator access rather than paid-plan state alone. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

@@ -1,5 +1,22 @@
 # 20 — קטלוג Use Cases
 
+## 2026-10-30 - UC-01: Chrome session continuation
+
+Reopening Chrome refreshes the saved session. Temporary failures retain the
+account for retry; rejected Google refresh tries non-interactive same-user
+authentication. Consent or an account mismatch requires an explicit login.
+[Canonical flow and acceptance](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+Authorized administrators prepare/review/try drafts before publishing; learners acknowledge an exact reading version without receiving mastery evidence.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+UC-07: resolve current content/duration → prepare and review activity bank → answer/hint/retry with task identity → server-selected next activity → report from actual server turns.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## Admin recent activity ? 2026-10-16
 
 UC-ADM-ACT-01: a verified administrator reviews, pages, refreshes and opens recent activity; failed feeds can retry independently and writes retain existing permission/MFA checks. [Canonical use case](46_ADMIN_ACTIVITY_DASHBOARD.md).
@@ -409,3 +426,27 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 UC-CON-04: new-language word resolves to an existing meaning or a new one; UC-CON-05: provider failure resumes from a durable job; UC-CON-06: old saved words are classified by bounded backfill. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## UC-11 inline review alternative - 2026-10-17
+
+After the interview, choose a preference row, edit it, then Save or Cancel. A failed
+save keeps the draft for retry; a conflict refresh closes the obsolete editor. Review
+and approve the saved preferences before plan generation. [Canonical flow](22_PERSONAL_COURSES_IMPLEMENTATION.md#inline-interview-preference-editing---2026-10-17).
+
+
+## 2026-10-17 - Settings sign-in and reminder correction
+
+FR-SETTINGS-DEV-004/005 / UC-SETTINGS-DEV-002 / SCR-11 / P03: supported
+Google/Facebook/email methods, no Apple placeholder, grouped reminder channels,
+explicit availability reasons and isolated changed-field saves are locally
+implemented in Web. [Canonical contract, tests and rollout limits](42_SETTINGS_DESIGN_DEV.md#owner-correction---2026-10-17).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## 2026-10-30 - Administrator PRO access
+
+Existing admin opens Chrome or Web -> current role verified -> full PRO features/unlimited usage displayed -> owning service independently authorizes the operation. Demotion removes the exemption. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

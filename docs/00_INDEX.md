@@ -1,5 +1,17 @@
 # 00 — תקציר ומפת מסמכים
 
+## 2026-10-26 — Curriculum studio and monthly Admin editing
+
+Editable teaching banks, grounded authored practice, AI proposals/batch edits,
+draft history, independent reading steps and 30-day browser verification are
+implemented locally. [Canonical contract and verification](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons: approved and implemented locally
+
+Shared content planning and server progression now cover existing and future unit,
+course and standalone lessons in the local Backend/Web/Admin trees. No live-provider
+or deployment acceptance is claimed. [Diagnosis, approved design and current implementation evidence](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md).
+
 ## Workspace release — 2026-10-17
 
 [47 — Combined main synchronization and production release](47_WORKSPACE_SYNC_RELEASE.md) records the six repository pushes, preserved histories, assignment migration, local checks, four Live Render deployments and remaining hosted CI/Store-publication limits.
@@ -181,3 +193,12 @@ Admin editing, Realtime sections/stages/parameters, browser and provider request
 ## Automatic concept assignment - 2026-10-16
 
 Automatic AI meaning assignment, durable jobs and historical-word backfill are implemented locally; see the canonical concepts contract. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+
+## 2026-10-18 - Admin curriculum workspace
+
+FR-ADMIN-CURRICULUM-WORKSPACE / SCR-ADMIN-PROGRAMS / P-ADMIN-CURRICULUM: searchable program/unit navigation, inline words, selected lesson/material/practice editors, explicit content origins and server-owned editable station thresholds/durations. [Canonical behavior, API, local tests and rollout limits](47_ADMIN_CURRICULUM_WORKSPACE.md).
+
+## 2026-10-30 - Administrator PRO access
+
+Unlimited PRO access for current administrators in Web and Chrome; production release and extension rollout limits. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

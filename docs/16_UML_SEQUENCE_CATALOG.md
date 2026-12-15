@@ -1,5 +1,21 @@
 # 16 — קטלוג UML Sequence Diagrams
 
+## 2026-10-30 - SEQ-02: Chrome Google recovery
+
+Refresh rejection branches into non-interactive Chrome identity exchange for the
+original Core user. Transient failure preserves local credentials; logout rejects
+late responses. [Canonical contract](06_CHROME_EXTENSION.md#2026-10-30---persistent-extension-authentication-146-local).
+
+## 2026-10-26 - Curriculum studio
+
+The curriculum authoring and monthly browser trust flow is captured in ../uml/22-curriculum-studio.puml.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+SEQ-14 describes adaptive planning, activity command receipts, server-selected Realtime turns and final evidence/purge. SEQ-07 remains the legacy conversation flow.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## 2026-10-16 ? Multilingual concepts and shared images
 
 Image sequence: authenticated learner ? exact-pair concept resolution ? current shared asset ? persistent claim if missing ? configured provider outside transaction ? revision-checked publication ? localized alt text. Admin writes use existing Core/MFA/receipt/audit sequence. [44 ? Multilingual concepts and shared images](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md).
@@ -164,3 +180,7 @@ and deployment remain separate.
 ## Automatic concept assignment - 2026-10-16
 
 Automatic sequence: capture transaction commits word+job -> worker claims -> AI descriptor -> indexed candidates -> AI decision -> short revision-checked publication transaction -> Admin refresh and image reuse. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+## 2026-10-30 — Current administrator capability resolution
+
+P01 authentication and P10 entitlement checks now refresh Chrome roles through Core before choosing PRO capabilities. Owning services independently enforce current administrator exemptions; no learning-evidence or payment process changes. [Contract and release](50_ADMIN_PRO_ACCESS.md).

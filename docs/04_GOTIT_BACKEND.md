@@ -1,5 +1,15 @@
 # 04 — מפרט GotIt Backend
 
+## 2026-10-26 - Curriculum studio
+
+The curriculum studio owns editable teaching banks, performed-only authored homework, scoped draft history and reading acknowledgements.
+[Canonical contract and evidence](49_CURRICULUM_STUDIO.md).
+
+## 2026-10-21 — Adaptive private lessons (local implementation)
+
+Backend now owns duration-aware activity planning and transactional progression for existing and future lesson content.
+[Approved design, implemented contract, verification and rollout limits](48_ADAPTIVE_PRIVATE_LESSONS_PROPOSAL.md#13-החוזה-הממומש-לאחר-אישור-הבעלים--2026-10-21).
+
 ## 2026-10-16 ? Multilingual concepts and shared images
 
 ConceptImagesService resolves exact source/translation expression pairs before both practice and catalog image caches. [44 ? Multilingual concepts and shared images](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md).
@@ -226,3 +236,7 @@ FR-CON-07/08 removes manual setup from image replacement: cards offer an inline 
 ## Automatic concept assignment - 2026-10-16
 
 Every learner-word creation/edit path enqueues automatic meaning work transactionally. The bounded worker uses AI, records scoped revision-aware bindings and retries durable failures. [Canonical contract](44_MULTILINGUAL_CONCEPTS_AND_IMAGES.md#automatic-assignment---2026-10-16).
+
+## 2026-10-30 - Administrator PRO access
+
+Trusted administrator scopes bypass commercial daily AI, monthly reading and purchased-minute allowances. Technical request/ownership checks remain. [Canonical contract and release](50_ADMIN_PRO_ACCESS.md).

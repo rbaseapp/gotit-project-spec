@@ -1,5 +1,7 @@
 # Admin programs, lesson content and measured statistics
 
+2026-10-18 follow-up: [Curriculum workspace, source visibility and editable station settings](47_ADMIN_CURRICULUM_WORKSPACE.md) owns the revised Admin UX and local verification. The release evidence below describes the earlier version.
+
 Date: 2026-10-16. Status: implemented and locally/integration verified in isolated release worktrees. Production migration and exact Backend, Admin and learner Web deployments are verified below. Pre-existing overlapping work is preserved.
 
 ## Requirements, process and screens

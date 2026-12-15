@@ -1,0 +1,62 @@
+{
+  "at": "2026-10-21T20:30:38.628Z",
+  "environment": "DEV",
+  "branch": "fix/lesson-summary-progress-dev-20261021",
+  "productionChanged": false,
+  "migrations": [],
+  "services": [
+    {
+      "component": "backend",
+      "service": "srv-dar6ei7f3r2c73balbp0",
+      "previousCommit": "b195bd796ec2df444a5bb50ed399902c1c57658d",
+      "commit": "f56a85b18c1530c97473bcd7d168d0b7153e35e1",
+      "deploy": "dep-dbchv66q1p3s739tf0jg",
+      "status": "Live",
+      "durationSeconds": 54.9
+    },
+    {
+      "component": "web",
+      "service": "srv-dar6dng473hc73a0ns1g",
+      "previousCommit": "b2282df241229357c1270f55558bb9708c75a9fe",
+      "commit": "6ef43baa32a834d5ba38d0c128fecf89dc97c6c1",
+      "deploy": "dep-dbci0hgm7kps73a6c00g",
+      "status": "Live",
+      "durationSeconds": 54.8
+    }
+  ],
+  "verification": {
+    "backendBuild": true,
+    "backendFastPassed": 326,
+    "webTypecheck": true,
+    "webLint": true,
+    "webBuild": true,
+    "webFull": {
+      "passed": 412,
+      "failed": 1,
+      "total": 413,
+      "note": "One lazy-loading findByRole timeout under concurrent build load; isolated test and complete 29-test live.test.tsx rerun passed."
+    },
+    "webGatewayPassed": 23,
+    "localBrowserPassed": 7,
+    "deployedAssetsBrowserPassed": 7,
+    "deployedBrowserUsesSyntheticApi": true,
+    "authenticatedDevDashboardReload": true,
+    "webReady": 200,
+    "backendReady": 200,
+    "publicLessonChunk": "PrivateLessonPage-CLPA9UmC.js",
+    "newReportLayoutInServedAssets": true
+  },
+  "notPerformed": [
+    "PostgreSQL integration: Docker engine unavailable",
+    "Actual provider lesson or physical microphone",
+    "Historical lesson progress backfill"
+  ],
+  "rollback": {
+    "backend": "b195bd796ec2df444a5bb50ed399902c1c57658d",
+    "web": "b2282df241229357c1270f55558bb9708c75a9fe"
+  },
+  "evidence": [
+    "backend-live.png",
+    "web-live.png"
+  ]
+}
