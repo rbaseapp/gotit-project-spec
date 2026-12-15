@@ -335,10 +335,14 @@ audio אינו נשמר.
 | POST   | `/private-lessons/roadmaps`          | language + goal kind/key |
 | PUT    | `/private-lessons/preferences`       | full preferences         |
 | POST   | `/private-lessons/realtime-sessions` | create secret/session    |
-| GET    | `/private-lessons`                   | list, limit ≤50          |
+| GET    | `/private-lessons`                   | list, limit ≤50, optional `cursor` and scope filters |
 | GET    | `/private-lessons/:id`               | journal/report           |
 | POST   | `/private-lessons/:id/complete`      | duration, reason, turns  |
 | DELETE | `/private-lessons/:id`               | remove owned journal     |
+
+`GET /private-lessons` returns `{ lessons, nextCursor }` in descending start-time
+order. The cursor is the last displayed lesson ID. Reuse it with the same course,
+pack and language filters. Filters and account scope apply before paging.
 
 Duration: 1/5/10/15. Voice: male/female. Rate: very_slow/slow/normal/fast/very_fast.
 Focus: speaking/vocabulary/grammar/fluency/pronunciation/listening. absolute beginner
