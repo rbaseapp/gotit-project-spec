@@ -523,6 +523,10 @@ repair warning, loading, preview, opened, history empty. preview token נשאר 
 
 Route: `/private-lesson`; המסך כולל כמה subviews.
 
+הקישור בתפריט וכניסת השיעור מדף הבית פותחים את מסלול השיעורים. למשתמש עם
+זכאות לקורס מוצג שיעור להמשך או טופס לבחירת מסלול ומטרה. כניסה מפורשת לשיחה
+חופשית פותחת את הכנת השיחה, בכפוף לזכאות.
+
 ### 13.1 Setup
 
 - Teacher selection uses the existing Rachel/Mike portraits at 80px inside the
